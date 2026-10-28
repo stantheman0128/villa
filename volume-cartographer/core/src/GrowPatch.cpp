@@ -4754,7 +4754,7 @@ QuadSurface *tracer(Volume& volume, float scale, int level, cv::Vec3f origin, co
             }
         }
 
-        if (!used_area_fully_valid) {
+        if (!used_area_fully_valid && resume_surf) {
             // Irregular resumed patches should fill holes within the existing grid before
             // growing the bounding rectangle. For right growth, this means every valid
             // point with an invalid point immediately to its right contributes that
